@@ -1,0 +1,2 @@
+- Cron job running weekly on Reclaim which gets the database from https://github.com/SIMPLE-AstroDB/SIMPLE-binary
+- Github Action in SIMPLE-db to push latest build to SIMPLE-binary
