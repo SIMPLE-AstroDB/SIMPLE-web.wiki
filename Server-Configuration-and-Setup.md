@@ -2,16 +2,36 @@
 # Config features
 - Python bokeh and javascript versions need to agree.
 
-# Current Config (Aug 2023)
-- Apache version 2.4.57
-- python-3.10.11
+# Current Config (Feb 2025)
+- Apache version 2.4.63
+- python-3.11.11
 
-# Setup instructions
+# Reclaim Cloud Setup instructions
+If you redeploy the container you may need to re-do some/all of these steps.
+
+The web app is installed in /var/www/webroot/ROOT
+
+cd into ROOT Install the package dependencies:
 ```
-python -m venv /var/www/webroot/virtenv/
-. virtenv/bin/activate
-pip install astrodbkit2 flask flask_wtf bokeh pandas numpy pytest
+pip install -r requirements.txt
 ```
 
-something about
-`WSGIApplicationGroup %{GLOBAL}`
+In /etc/httpd/conf/httpd.conf add a line at the end: 
+```
+WSGIApplicationGroup %{GLOBAL}
+```
+
+In /etc/httpd/conf.d/wsgi.conf confirm/update the lines:
+```
+WSGIScriptAlias / <your/path/to/simple>/simple_app.wsgi
+Alias /static <your/path/to/simple>/simple_app/static
+Alias /favicon.ico <your/path/to/simple>/simple_app/static/favicon.ico
+```
+In our case, <your/path/to/simple> is /var/www/webroot/ROOT/
+
+In /var/www/webroot make some symlinks to address some hard-coded paths in the code:
+```
+ln -s ROOT/simple_app simple_app
+ln -s ROOT/SIMPLE.sqlite .
+```
+
