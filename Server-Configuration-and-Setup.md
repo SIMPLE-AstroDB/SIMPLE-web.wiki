@@ -11,7 +11,7 @@ If you redeploy the container you may need to re-do some/all of these steps.
 
 The web app is installed in /var/www/webroot/ROOT
 
-cd into ROOT Install the package dependencies:
+cd into ROOT and install the package dependencies:
 ```
 pip install -r requirements.txt
 ```
