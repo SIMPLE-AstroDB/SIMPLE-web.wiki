@@ -35,3 +35,16 @@ ln -s ROOT/simple_app simple_app
 ln -s ROOT/SIMPLE.sqlite .
 ```
 
+# Cronjob Setup Instructions
+This will set up a cronjob to update the database on a regular schedule.
+
+In a WebSSH session in Reclaim Cloud run `crontab -e`
+
+There you will want to add 
+```
+0 0 1 * * /var/www/webroot/ROOT/cronjob.sh
+```
+
+By default this may use vi, you will want to type `i` to go into insert mode, add the line, press Esc and then type `:wq` to save it.
+
+You can confirm it's installed by typing `crontab -l`
